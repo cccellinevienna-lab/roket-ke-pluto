@@ -1,0 +1,12 @@
+<section class="center">
+  <h1>Roket ke Pluto</h1>
+  <div class="botrow col">
+    <%- include('partials/taya', { size: 170 }) %>
+    <div class="bubble">Halo! Aku <b>Taya</b>, robot hanggar. Siapa nama astronaut yang akan terbang hari ini?</div>
+  </div>
+  <% if (error) { %><p class="alert"><%= error %></p><% } %>
+  <form method="post" action="/astronauts" class="stack">
+    <input type="text" name="name" maxlength="30" placeholder="Ketik namamu, misalnya Rina" required aria-label="Nama astronaut" autocomplete="off">
+    <button class="btn" type="submit">Masuk ke hanggar</button>
+  </form>
+</section>

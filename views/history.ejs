@@ -1,0 +1,25 @@
+<div class="botrow">
+  <%- include('partials/taya', { size: 86 }) %>
+  <div class="bubble"><b>Taya:</b> Ini riwayat misi Astronaut <%= astronaut.name %>. Skor dinormalisasi 0–100 dan dihitung moving average <%= window %> misi.</div>
+</div>
+<% if (!rows.length) { %>
+  <p>Belum ada misi. <a href="/astronauts/<%= astronaut.id %>/hangar">Pilih roket di hangar</a> lalu terbang.</p>
+<% } else { %>
+  <div class="stats">
+    <div class="stat"><span>Skor terbaik</span><b><%= summary.best %></b></div>
+    <div class="stat"><span>Moving average terakhir</span><b><%= summary.latestMA %></b></div>
+    <div class="stat"><span>Growth misi terakhir</span><b><%= summary.growth === null ? '-' : (summary.growth >= 0 ? '+' : '') + summary.growth + '%' %></b></div>
+    <div class="stat"><span>Rata-rata growth/misi</span><b><%= summary.avgGrowth === null ? '-' : (summary.avgGrowth >= 0 ? '+' : '') + summary.avgGrowth + '%' %></b></div>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Roket</th><th>Hasil</th><th>HP</th><th>BBM</th><th>Skor</th><th>MA</th></tr>
+    <% rows.forEach(({ m, ma }, i) => { %>
+      <tr><td><%= i + 1 %></td><td><%= m.Rocket.name %></td><td><%= m.success ? 'Sampai Pluto' : m.reachedPlanet %></td>
+        <td><%= Math.round(m.hpLeft) %></td><td><%= Math.round(m.fuelLeft) %>%</td><td><b><%= m.score %></b></td><td><%= ma %></td></tr>
+    <% }) %>
+  </table></div>
+<% } %>
+<h2>Log file (data/mission-log.jsonl)</h2>
+<% if (!log.length) { %><p>Log masih kosong.</p><% } else { %>
+  <ul class="msgs"><% log.forEach((l) => { %><li><%= l.time.slice(0, 19).replace('T', ' ') %> · <%= l.rocket %> · <%= l.reachedPlanet %> · skor <%= l.score %></li><% }) %></ul>
+<% } %>

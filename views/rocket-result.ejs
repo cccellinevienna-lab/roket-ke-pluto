@@ -1,0 +1,41 @@
+<div class="botrow">
+  <%- include('partials/taya', { size: 86 }) %>
+  <div class="bubble"><b>Taya:</b> <%= a.ready ? 'Roketmu layak terbang! Siap meluncur, Astronaut ' + astronaut.name + '?' : 'Roketmu belum layak terbang. Perbaiki dulu sesuai saran di bawah.' %></div>
+</div>
+<h1><%= rocket.name %> <small>(<%= a.label %>)</small></h1>
+<div class="paint">
+  <canvas id="pv" width="110" height="170" data-body="<%= rocket.colorBody %>" data-wing="<%= rocket.colorWing %>" data-nose="<%= rocket.colorNose %>"></canvas>
+  <p><%= a.description %></p>
+</div>
+<div class="stats">
+  <div class="stat"><span>Massa total</span><b><%= fmt(a.totalMass) %> kg</b></div>
+  <div class="stat"><span>TWR (min <%= a.minTwr %>)</span><b><%= fmt(a.twr, 2) %></b></div>
+  <div class="stat"><span>Δv tersedia</span><b><%= fmt(a.deltaV) %> m/s</b></div>
+  <div class="stat"><span>Δv dibutuhkan</span><b><%= fmt(a.requiredDv) %> m/s</b></div>
+  <div class="stat"><span>Δv cadangan</span><b><%= a.reserve >= 0 ? '+' : '' %><%= fmt(a.reserve) %> m/s</b></div>
+  <div class="stat"><span>Kekuatan rangka (HP)</span><b><%= a.hp %></b></div>
+</div>
+<div>Peluang misi berhasil: <b><%= a.chance %>%</b></div>
+<div class="bar"><i style="width:<%= a.chance %>%;background:<%= a.chance >= 75 ? 'var(--mint)' : a.chance >= 40 ? 'var(--amber)' : 'var(--red)' %>"></i></div>
+<ul class="msgs"><% a.advice.forEach((x) => { %><li class="<%= x.level %>"><%= x.text %></li><% }) %></ul>
+
+<div class="actions">
+  <% if (a.ready) { %><a class="btn" href="/rockets/<%= rocket.id %>/fly">Luncurkan</a>
+  <% } else { %><button class="btn" disabled>Belum layak terbang</button><% } %>
+  <a class="btn alt" href="/rockets/<%= rocket.id %>/edit">Ubah</a>
+  <form method="post" action="/rockets/<%= rocket.id %>/delete" onsubmit="return confirm('Hapus roket ini beserta riwayat misinya?')">
+    <button class="btn danger" type="submit">Hapus</button>
+  </form>
+</div>
+
+<% if (missions.length) { %>
+  <h2>Misi terakhir roket ini</h2>
+  <ul class="msgs"><% missions.forEach((m) => { %>
+    <li class="<%= m.success ? 'ok' : 'bad' %>"><%= m.success ? 'Sampai Pluto' : 'Gagal di ' + m.reachedPlanet %> · skor <%= m.score %></li>
+  <% }) %></ul>
+<% } %>
+<script src="/js/rocket-art.js"></script>
+<script>
+  var c = document.getElementById('pv');
+  RocketArt.preview(c, function () { return { body: c.dataset.body, wing: c.dataset.wing, nose: c.dataset.nose }; });
+</script>

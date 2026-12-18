@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Roket ke Pluto</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">🚀 Roket ke Pluto</a>
+    <nav>
+      <% if (locals.astronaut && astronaut) { %>
+        <a href="/astronauts/<%= astronaut.id %>/hangar">Hangar</a>
+        <a href="/astronauts/<%= astronaut.id %>/history">Riwayat</a>
+      <% } %>
+    </nav>
+  </header>
+  <main><%- body %></main>
+  <footer>Proyek Logika Pemrograman · Node.js · Express · EJS · Sequelize</footer>
+</body>
+</html>

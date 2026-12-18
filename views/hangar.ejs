@@ -1,0 +1,15 @@
+<div class="botrow">
+  <%- include('partials/taya', { size: 86 }) %>
+  <div class="bubble"><b>Taya:</b> Halo, Astronaut <%= astronaut.name %>! <%= items.length ? 'Pilih roketmu atau rakit yang baru.' : 'Hangarmu masih kosong. Ayo rakit roket pertamamu.' %></div>
+</div>
+<a class="btn" href="/astronauts/<%= astronaut.id %>/rockets/new">+ Rakit roket baru</a>
+<div class="cards">
+  <% items.forEach(({ rocket, a }) => { %>
+    <a class="card" href="/rockets/<%= rocket.id %>">
+      <span class="chip" style="background:<%= rocket.colorBody %>"></span><span class="chip" style="background:<%= rocket.colorWing %>"></span>
+      <h3><%= rocket.name %> <small>(<%= a.label %>)</small></h3>
+      <p>Δv <%= fmt(a.deltaV) %> m/s · TWR <%= fmt(a.twr, 2) %> · Peluang <%= a.chance %>%</p>
+      <span class="tag <%= a.ready ? 'ok' : 'bad' %>"><%= a.ready ? 'Layak terbang' : 'Belum layak' %></span>
+    </a>
+  <% }) %>
+</div>

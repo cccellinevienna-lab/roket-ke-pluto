@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Misi <%= cfg.rocketName %> · Roket ke Pluto</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/game.css">
+</head>
+<body class="gamebody">
+  <div id="wrap">
+    <canvas id="cv" width="420" height="700"></canvas>
+    <div id="hud"><div id="hudin">
+      <div class="r"><span id="h-st"></span><span id="h-dg"></span></div>
+      <div class="r"><span>HP</span><span id="h-hp"></span></div><div class="bar"><i id="b-hp"></i></div>
+      <div class="r"><span>Bahan bakar</span><span id="h-fu"></span></div><div class="bar"><i id="b-fu" style="background:var(--amber)"></i></div>
+    </div></div>
+    <div id="toast"></div>
+    <div id="start" class="overlay" style="display:flex">
+      <h1><%= cfg.rocketName %></h1>
+      <p>Astronaut <%= cfg.astronaut %>, siap meluncur? Geser jari atau tekan panah kiri/kanan untuk menghindar.</p>
+      <button class="btn" id="go">Mulai misi</button>
+      <a class="btn alt" href="<%= cfg.hangarUrl %>">Kembali ke hanggar</a>
+    </div>
+    <div id="end" class="overlay"><h1 id="e-t"></h1><p id="e-d"></p>
+      <button class="btn" id="e-b1">Terbang lagi dengan roket ini</button>
+      <button class="btn alt" id="e-b2">Kembali ke hanggar</button></div>
+  </div>
+  <script>window.GAME = <%- cfgJson %>;</script>
+  <script src="/js/rocket-art.js"></script>
+  <script src="/js/game.js"></script>
+</body>
+</html>

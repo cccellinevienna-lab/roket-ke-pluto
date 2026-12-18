@@ -1,0 +1,45 @@
+<div class="botrow">
+  <%- include('partials/taya', { size: 86 }) %>
+  <div class="bubble" id="botmsg"><b>Taya:</b> Halo, Astronaut <%= astronaut.name %>! Geser slider untuk merakit roketmu.</div>
+</div>
+<% errors.forEach((e) => { %><p class="alert"><%= e %></p><% }) %>
+<form method="post" action="<%= action %>" id="rocket-form">
+  <label for="name">Nama roket</label>
+  <input type="text" id="name" name="name" maxlength="30" value="<%= rocket.name %>" placeholder="Misalnya: Garuda-1" required>
+
+  <fieldset class="types"><legend>Tipe roket</legend>
+    <% types.forEach((t) => { %>
+      <label class="type"><input type="radio" name="type" value="<%= t.key %>" <%= rocket.type === t.key ? 'checked' : '' %>>
+        <b><%= t.label %></b><span><%= t.description %></span></label>
+    <% }) %>
+  </fieldset>
+
+  <% Object.entries(ranges).forEach(([key, r]) => { %>
+    <label for="<%= key %>" class="row"><span><%= r.label %></span><output id="v-<%= key %>"></output></label>
+    <input type="range" id="<%= key %>" name="<%= key %>" min="<%= r.min %>" max="<%= r.max %>" step="<%= r.step %>" value="<%= rocket[key] %>" data-unit="<%= r.unit %>">
+  <% }) %>
+
+  <div class="paint">
+    <canvas id="pv" width="110" height="170"></canvas>
+    <div class="swatches">
+      <label for="colorBody">Badan <input type="color" id="colorBody" name="colorBody" value="<%= rocket.colorBody %>"></label>
+      <label for="colorWing">Sayap <input type="color" id="colorWing" name="colorWing" value="<%= rocket.colorWing %>"></label>
+      <label for="colorNose">Hidung <input type="color" id="colorNose" name="colorNose" value="<%= rocket.colorNose %>"></label>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>Massa total</span><b id="o-m">-</b></div>
+    <div class="stat"><span>TWR (dorong ÷ berat)</span><b id="o-twr">-</b></div>
+    <div class="stat"><span>Δv tersedia</span><b id="o-dv">-</b></div>
+    <div class="stat"><span>Δv dibutuhkan</span><b>12.000 m/s</b></div>
+    <div class="stat"><span>Δv cadangan</span><b id="o-res">-</b></div>
+    <div class="stat"><span>Kekuatan rangka (HP)</span><b id="o-hp">-</b></div>
+  </div>
+  <div>Peluang misi berhasil: <b id="o-p">-</b></div>
+  <div class="bar"><i id="o-bar"></i></div>
+  <ul id="msgs" class="msgs"></ul>
+  <button class="btn" type="submit"><%= mode === 'new' ? 'Simpan roket' : 'Simpan perubahan' %></button>
+</form>
+<script src="/js/rocket-art.js"></script>
+<script src="/js/rocket-form.js"></script>
